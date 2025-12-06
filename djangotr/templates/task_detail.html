@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+
+<div class="detail-card">
+
+    <h2>{{ task.title }}</h2>
+    <p class="muted">{{ task.description }}</p>
+
+    <p><b>Статус:</b> {{ task.status }}</p>
+    <p><b>Пріоритет:</b> {{ task.priority }}</p>
+    <p><b>Дедлайн:</b> {{ task.deadline }}</p>
+
+    <div class="actions">
+        <a class="btn-small" href="{% url 'task_update' task.pk %}">Редагувати</a>
+        <a class="btn-danger" href="{% url 'task_delete' task.pk %}">Видалити</a>
+        <a class="btn-secondary" href="{% url 'task_list' %}">← Назад</a>
+
+    </div>
+</div>
+
+<h3>Зображення</h3>
+<div class="image-grid">
+    {% for img in task.images.all %}
+        {% if img.image1 %}
+            <img src="{{ img.image1.url }}">
+        {% endif %}
+        {% if img.image2 %}
+            <img src="{{ img.image2.url }}">
+        {% endif %}
+    {% endfor %}
+</div>
+
+<h3>Коментарі</h3>
+<div class="comment-list">
+    {% for comment in task.comments.all %}
+        <div class="comment-item">
+            <b>{{ comment.author }}</b>
+            <p>{{ comment.content }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    {{ comment_form.as_p }}
+    <button class="btn-primary">Додати коментар</button>
+</form>
+
+{% endblock %}
+
+
+

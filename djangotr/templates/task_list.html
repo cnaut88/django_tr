@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Завдання{% endblock %}
+
+{% block content %}
+<h1>Список завдань</h1>
+
+
+
+<a class="btn-primary" href="{% url 'task_create' %}">Створити завдання</a>
+
+<div class="task-list">
+    {% if tasks %}
+        {% for task in tasks %}
+            <div class="task-card">
+                <h2>{{ task.title }}</h2>
+                {% if task.description %}
+                    <p>{{ task.description|truncatechars:120 }}</p>
+                {% endif %}
+                <a class="btn-small" href="{% url 'task_detail' task.pk %}">Переглянути</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Поки що завдань немає.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

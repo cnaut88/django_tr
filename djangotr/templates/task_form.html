@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ form_title }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <h3>Зображення</h3>
+    {{ image_form.as_p }}
+
+    <button class="btn-primary" type="submit">Зберегти</button>
+</form>
+{% endblock %}
+
+

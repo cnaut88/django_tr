@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-card auth-box">
+    <h2>Вхід</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn-primary">Увійти</button>
+    </form>
+</div>
+{% endblock %}
+
+
+
